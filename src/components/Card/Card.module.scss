@@ -1,0 +1,26 @@
+@use '../../styles/tokens/tokens' as *;
+
+.card {
+  background-color: white;
+  border: 1px solid $color-secondary;
+  border-radius: $radius-lg;
+  padding: $space-xs;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform all ease, box-shadow linear ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  }
+}
+
+.card__title {
+  font-size: $font-size-base;
+  font-weight: 32px;
+  margin-bottom: $space-sm;
+}
+
+.card__content {
+  font-size: $font-size-base;
+  color: $color-primary;
+}

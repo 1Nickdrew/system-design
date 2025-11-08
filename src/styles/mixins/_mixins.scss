@@ -1,0 +1,36 @@
+/* ==========================================================================
+   MIXINS — outils de réutilisation CSS
+   ========================================================================== */
+
+@use '../tokens/tokens' as *;
+
+/* Flexbox utils */
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Responsive media queries (mobile-first) */
+@mixin mq($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}
+
+/* Base button style */
+@mixin button-base {
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  font-family: $font-family-base;
+  font-weight: 600;
+  transition: background-color $transition-normal, color $transition-normal;
+}

@@ -1,0 +1,149 @@
+/* ==========================================================================
+   RESET GLOBAL — version modernisée (inspirée de Meyer & Andy Bell)
+   Objectif : repartir d'une base neutre pour coller fidèlement à Figma
+   ========================================================================== */
+
+/* 1️⃣ — Box-sizing global */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2️⃣ — Supprimer les marges par défaut */
+body, h1, h2, h3, h4, h5, h6, p, figure,
+blockquote, dl, dd {
+  margin: 0;
+}
+
+/* 3️⃣ — Supprimer les paddings inutiles */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+/* 4️⃣ — Hauteur du document et héritage typographique */
+html, body {
+  height: 100%;
+  font-family: sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 5️⃣ — Images et médias fluides */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 6️⃣ — Hériter des polices dans les formulaires */
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+/* 7️⃣ — Supprimer styles spécifiques des boutons */
+button {
+  cursor: pointer;
+  background-color: transparent;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 8️⃣ — Liens neutres (tu redéfiniras plus tard dans _global.scss) */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 9️⃣ — Tables neutres */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+th, td {
+  padding: 0;
+  text-align: left;
+}
+
+/* 🔟 — Form elements : fieldset & legend */
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+legend {
+  padding: 0;
+}
+
+/* 11️⃣ — Supprimer list-style pour toutes les listes */
+ul, ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 12️⃣ — Reset blockquote et figure */
+blockquote, figure {
+  margin: 0;
+  padding: 0;
+}
+
+/* 13️⃣ — Supprimer quotes automatiques */
+blockquote::before, blockquote::after {
+  content: none;
+}
+
+/* 14️⃣ — Supprimer le comportement scroll "bizarre" sur certains navigateurs */
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* 15️⃣ — Préserver un focus visible accessible */
+:focus-visible {
+  outline: 2px solid blue;
+  outline-offset: 2px;
+}
+
+/* 16️⃣ — Reset pour les strong / em / small */
+strong, b {
+  font-weight: bold;
+}
+em, i {
+  font-style: italic;
+}
+small {
+  font-size: 80%;
+}
+
+/* 17️⃣ — Reset pour le code / pre */
+pre, code, kbd, samp {
+  font-family: monospace, monospace;
+  font-size: 1em;
+}
+
+/* 18️⃣ — Supprimer quote style des blockquotes */
+q::before, q::after {
+  content: '';
+}
+
+/* 19️⃣ — Désactiver les animations de transition pendant le chargement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

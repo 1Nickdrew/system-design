@@ -1,0 +1,7 @@
+// src/styles/main.scss
+@use './reset/reset';
+@use './tokens/tokens' as *;
+@use './mixins/mixins';
+@use './typography/typography';
+@use './layout/layout';
+@use './global/global';

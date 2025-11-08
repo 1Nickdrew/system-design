@@ -1,0 +1,31 @@
+/* ==========================================================================
+   LAYOUT — structure et spacing global
+   ========================================================================== */
+
+@use '../tokens/tokens' as *;
+@use '../mixins/mixins' as *;
+
+/* Container centré */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: $space-md;
+}
+
+/* Section spacing (top/bottom) */
+.section {
+  padding-block: $space-xl;
+}
+
+/* Grid simple (responsive) */
+.grid {
+  display: grid;
+  gap: $space-md;
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mq(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
